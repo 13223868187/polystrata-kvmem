@@ -32,8 +32,7 @@ So `tools/polystrata/server.py --source <repo-root>` and `--worker <repo-root>/b
 ## Short version
 
 ```bash
-export GH_TOKEN=<github token>
-git clone --depth 1 https://x-access-token:${GH_TOKEN}@github.com/13223868187/polystrata-kvmem.git ~/polystrata-kvmem
+git clone --depth 1 https://github.com/13223868187/polystrata-kvmem.git ~/polystrata-kvmem
 cd ~/polystrata-kvmem/handoff/scripts
 chmod +x *.sh
 sudo ./00-install-nvidia-driver.sh     # skip if a R580+ driver already works

@@ -30,7 +30,7 @@
 
 | 用途 | 默认路径 | 来源 |
 | --- | --- | --- |
-| 源码 | `~/polystrata-kvmem` | `scripts/02-clone-repo.sh`（clone 私有仓库 `13223868187/polystrata-kvmem` 的 `main`） |
+| 源码 | `~/polystrata-kvmem` | `scripts/02-clone-repo.sh`（clone 公开仓库 `13223868187/polystrata-kvmem` 的 `main`，不需要 token） |
 | 构建目录 | `~/polystrata-kvmem/build-polystrata` | `scripts/03-build.sh` |
 | worker 二进制 | `~/polystrata-kvmem/build-polystrata/strata-poly` | 同上 |
 | Python venv | `/opt/kvmem-venv` | `scripts/01-install-toolchain.sh`（WSL 阶段实际是 `$HOME/venv`，脚本会自动探测） |

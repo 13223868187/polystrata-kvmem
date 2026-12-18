@@ -6,15 +6,14 @@
 #   新版：仓库里已经是「polystrata 引擎树 + kvmem 核心 + Python 前端」的合成体，
 #         没有子模块、没有补丁链、没有 prepare-backends.py。一条 clone 就够。
 #
-# 仓库是私有的，需要 GitHub token（classic PAT 的 repo scope，或 fine-grained 的
-# Contents:Read）。token 用环境变量给，不要写进脚本：
+# 仓库是公开的，不需要 token。如果以后又改回私有，把 GH_TOKEN 传进来即可：
 #   GH_TOKEN=ghp_xxx ./02-clone-repo.sh
 #
 # 可调环境变量：
 #   PROJ=$HOME/polystrata-kvmem   克隆到哪
 #   REPO_SLUG=13223868187/polystrata-kvmem
 #   BRANCH=main
-#   GH_TOKEN=<token>              私有仓库必需
+#   GH_TOKEN=<token>              仅私有仓库需要（公开仓库留空即可）
 set -euo pipefail
 
 PROJ=${PROJ:-$HOME/polystrata-kvmem}
@@ -27,17 +26,18 @@ if [ -d "$PROJ/.git" ]; then
   cd "$PROJ"
   git fetch origin "$BRANCH"
 else
-  if [ -z "${GH_TOKEN:-}" ]; then
-    echo "缺少 GH_TOKEN：仓库是私有的，clone 需要 token。" >&2
-    echo "  GH_TOKEN=<你的 token> $0" >&2
-    exit 1
-  fi
   mkdir -p "$(dirname "$PROJ")"
-  # token 只出现在这次 clone 的 URL 里；clone 完成后把 remote 改回不带 token 的形式
-  git clone --depth 1 --branch "$BRANCH" \
-    "https://x-access-token:${GH_TOKEN}@github.com/${REPO_SLUG}.git" "$PROJ"
-  cd "$PROJ"
-  git remote set-url origin "https://github.com/${REPO_SLUG}.git"
+  if [ -n "${GH_TOKEN:-}" ]; then
+    # 私有仓库：token 只出现在这次 clone 的 URL 里，clone 完把 remote 改回不带 token 的形式
+    git clone --depth 1 --branch "$BRANCH" \
+      "https://x-access-token:${GH_TOKEN}@github.com/${REPO_SLUG}.git" "$PROJ"
+    cd "$PROJ"
+    git remote set-url origin "https://github.com/${REPO_SLUG}.git"
+  else
+    git clone --depth 1 --branch "$BRANCH" \
+      "https://github.com/${REPO_SLUG}.git" "$PROJ"
+    cd "$PROJ"
+  fi
 fi
 
 echo

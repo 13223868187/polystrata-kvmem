@@ -8,9 +8,9 @@
 
 | 项 | 值 |
 | --- | --- |
-| 打包日期 | 2026-12-18（三次修订：源码已并入私有仓库） |
+| 打包日期 | 2026-12-18（三次修订：源码已并入公开仓库） |
 | 来源环境 | WSL2 + Ubuntu 24.04 + CUDA 13.2.86 + RTX 4060 Laptop（sm_89） |
-| 源码仓库 | `13223868187/polystrata-kvmem`（分支 `main`），kvmem 与 polystrata（v0.2.20-poly.13 + 10 个补丁）已合并进同一棵树 |
+| 源码仓库 | [`13223868187/polystrata-kvmem`](https://github.com/13223868187/polystrata-kvmem)（公开，分支 `main`），kvmem 与 polystrata（v0.2.20-poly.13 + 10 个补丁）已合并进同一棵树 |
 | 包内 | 文档 6 篇、脚本 9 个、网关 7 个、参数快照 2 份、证据 7 份、本 README（共 32 个文件，随仓库一起分发） |
 | 包外 | 源码（随仓库 clone 得到）、构建产物（`scripts/03` 生成）、模型（**不必拷**，见下） |
 
@@ -44,7 +44,7 @@ KVMem-PolyStrata-Linux/
 ├── scripts/
 │   ├── 00-install-nvidia-driver.sh  裸机 NVIDIA 驱动（R580+）
 │   ├── 01-install-toolchain.sh      编译依赖 + CUDA 13.2 + 前端 Python 依赖
-│   ├── 02-clone-repo.sh             git clone 私有仓库到 $HOME/polystrata-kvmem + 校验布局
+│   ├── 02-clone-repo.sh             git clone 公开仓库到 $HOME/polystrata-kvmem + 校验布局
 │   ├── 03-build.sh                  编译 strata-poly（自动识别 sm_xx）+ 测试目标
 │   ├── 04-launch-server.sh          按方案 4.1 起服务（python 适配器 + CUDA worker）
 │   ├── 05-verify.sh                 /health /props /v1/models /api/monitor/snapshot + 一轮对话
@@ -67,10 +67,9 @@ KVMem-PolyStrata-Linux/
 
 ## 新系统上的用法
 
-先在 Linux 上把仓库 clone 下来（需要 GitHub token，见 `scripts/02-clone-repo.sh` 顶部），然后**按顺序**执行：
+先在 Linux 上把仓库 clone 下来，然后**按顺序**执行：
 
 ```bash
-export GH_TOKEN=<你的 GitHub token>
 cd ~/polystrata-kvmem/handoff/scripts
 chmod +x *.sh
 
